@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Almoxarifado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Sistema de Almoxarifado</h1></header>
+
+  <nav>
+    <button data-tela="cadastrar">Cadastrar material</button>
+    <button data-tela="consultar">Consultar materiais</button>
+    <button data-tela="entrada">Registrar entrada</button>
+    <button data-tela="saida">Registrar saída</button>
+    <button data-tela="baixo">Consultar estoque baixo</button>
+    <button data-tela="historico">Histórico de movimentação</button>
+  </nav>
+
+  <main>
+    <p id="aviso" role="status"></p>
+
+    <section id="cadastrar">
+      <h2>Cadastrar material</h2>
+      <form data-rota="/api/materiais" data-ok="Material cadastrado.">
+        <label>Nome <input name="nome" required maxlength="60"></label>
+        <label>Unidade <input name="unidade" required maxlength="20" placeholder="unidade, caixa, kg"></label>
+        <label>Quantidade inicial <input name="quantidade" type="number" min="0" required></label>
+        <label>Estoque mínimo <input name="minimo" type="number" min="0" required></label>
+        <label>Tipo
+          <select name="tipo">
+            <option value="comum">Comum</option>
+            <option value="critico">Crítico (avisa antes)</option>
+          </select>
+        </label>
+        <button>Cadastrar</button>
+      </form>
+    </section>
+
+    <section id="consultar">
+      <h2>Consultar materiais</h2>
+      <label>Buscar pelo nome <input id="busca" type="search"></label>
+      <div class="tabela" id="lista"></div>
+    </section>
+
+    <section id="entrada">
+      <h2>Registrar entrada</h2>
+      <form data-rota="/api/entradas" data-ok="Entrada registrada.">
+        <label>Material <select name="id" class="materiais" required></select></label>
+        <label>Quantidade <input name="quantidade" type="number" min="1" required></label>
+        <button>Registrar entrada</button>
+      </form>
+    </section>
+
+    <section id="saida">
+      <h2>Registrar saída</h2>
+      <form data-rota="/api/saidas" data-ok="Saída registrada.">
+        <label>Material <select name="id" class="materiais" required></select></label>
+        <label>Quantidade <input name="quantidade" type="number" min="1" required></label>
+        <button>Registrar saída</button>
+      </form>
+    </section>
+
+    <section id="baixo">
+      <h2>Materiais que precisam de reposição</h2>
+      <div class="tabela" id="lista-baixo"></div>
+    </section>
+
+    <section id="historico">
+      <h2>Histórico de movimentação</h2>
+      <div class="tabela" id="lista-historico"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
